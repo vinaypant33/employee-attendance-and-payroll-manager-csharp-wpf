@@ -13,6 +13,9 @@ public sealed record ShiftPolicy
     /// <summary>Paid hours in a standard day; time beyond this is overtime.</summary>
     public double StandardHours { get; init; } = 8;
 
+    /// <summary>Overtime is counted in whole blocks of this many minutes (rounded down).</summary>
+    public int OvertimeBlockMinutes { get; init; } = 15;
+
     /// <summary>Arriving within this many minutes after shift start is not late.</summary>
     public int GraceMinutes { get; init; } = 10;
 
