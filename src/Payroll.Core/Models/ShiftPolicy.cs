@@ -19,6 +19,9 @@ public sealed record ShiftPolicy
     /// <summary>Arriving within this many minutes after shift start is not late.</summary>
     public int GraceMinutes { get; init; } = 10;
 
+    /// <summary>Every this many late marks in a month costs half a day's pay (0 = off).</summary>
+    public int LateMarksPerHalfDay { get; init; } = 3;
+
     public double FullDayMinHours { get; init; } = 6;
     public double HalfDayMinHours { get; init; } = 4;
 
