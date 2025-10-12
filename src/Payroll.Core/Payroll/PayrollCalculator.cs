@@ -6,10 +6,12 @@ namespace Payroll.Core.Payroll;
 public sealed class PayrollCalculator
 {
     private readonly PayPolicy _policy;
+    private readonly DeductionCalculator _deductions;
 
-    public PayrollCalculator(PayPolicy? policy = null)
+    public PayrollCalculator(PayPolicy? policy = null, StatutoryRules? rules = null)
     {
         _policy = policy ?? PayPolicy.Default;
+        _deductions = new DeductionCalculator(rules);
     }
 
     public PayPolicy Policy => _policy;
@@ -23,13 +25,14 @@ public sealed class PayrollCalculator
             ? MonthlyEarnings(employee, attendance)
             : HourlyEarnings(employee, attendance);
 
-        return new Payslip
+        var slip = new Payslip
         {
             Employee = employee,
             Period = attendance.Period,
             Attendance = attendance,
             Earnings = earnings.Where(l => l.Amount != 0).ToList(),
         };
+        return slip with { Deductions = _deductions.For(slip) };
     }
 
     /// <summary>Hourly overtime base for a salaried employee.</summary>
