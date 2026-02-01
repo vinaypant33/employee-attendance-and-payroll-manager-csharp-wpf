@@ -68,6 +68,7 @@ public class PayrollCalculatorTests
 
     [Theory]
     [InlineData(1_275_000, 0)]          // taxable 12L: full rebate
+    [InlineData(1_285_000, 10_400)]     // taxable 12.1L: marginal relief caps tax at the 10k excess
     [InlineData(1_800_000, 150_800)]    // 20k + 40k + 60k + 25k = 145k, plus 4% cess
     [InlineData(3_075_000, 499_200)]    // 20k+40k+60k+80k+100k + 30% of 6L = 480k, plus cess
     public void Annual_income_tax_follows_slabs(decimal annualGross, decimal expected)

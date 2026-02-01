@@ -86,6 +86,10 @@ public sealed class DeductionCalculator
             if (taxable <= upper) break;
             lower = upper;
         }
+
+        // Marginal relief: just above the rebate limit the tax may not exceed the
+        // income above the limit, otherwise earning 1 rupee more could cost ~60,000.
+        tax = Math.Min(tax, taxable - _rules.RebateLimit);
         return Math.Round(tax * (1 + _rules.Cess), 0, MidpointRounding.AwayFromZero);
     }
 }
