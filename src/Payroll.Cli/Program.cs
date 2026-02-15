@@ -1,6 +1,7 @@
 using Payroll.Cli;
 using Payroll.Core.Attendance;
 using Payroll.Core.Data;
+using Payroll.Core.Export;
 using Payroll.Core.Models;
 using Payroll.Core.Payroll;
 using Payroll.Core.Seed;
@@ -12,6 +13,7 @@ const string Usage = """
       attendance  --data out/payroll.json --period 2025-07
       run         --data out/payroll.json --period 2025-07
       payslip     --data out/payroll.json --period 2025-07 --employee E1001
+      export      --data out/payroll.json --period 2025-07 [--format xlsx|csv] [--out out]
     """;
 
 try
@@ -35,6 +37,9 @@ try
             var slip = run.Payslips.FirstOrDefault(p => p.Employee.Id.Equals(id, StringComparison.OrdinalIgnoreCase))
                        ?? throw new ArgumentException($"No payslip for {id} in {run.Period}.");
             Console.Write(PayslipText.Render(slip));
+            break;
+        case "export":
+            Export(Service(dataPath, out _).Run(Period(a)), a);
             break;
         default:
             Console.WriteLine(Usage);
@@ -71,6 +76,18 @@ static void Seed(string path, Args a)
     var records = data.Attendance(employees, from.Start, to.End, Holidays().Dates);
     store.UpsertMany(records);
     Console.WriteLine($"Wrote {employees.Count} employees and {records.Count} attendance records ({from}..{to}) to {path}");
+}
+
+static void Export(PayrollRun run, Args a)
+{
+    var dir = a.Get("out", "out");
+    Directory.CreateDirectory(dir);
+    var format = a.Get("format", "xlsx").ToLowerInvariant();
+    var path = Path.Combine(dir, $"payroll-{run.Period}.{format}");
+    if (format == "xlsx") PayrollReports.WriteXlsx(run, path);
+    else if (format == "csv") PayrollReports.WriteCsv(run, path);
+    else throw new ArgumentException($"Unknown format '{format}'.");
+    Console.WriteLine($"Wrote {path}");
 }
 
 static void PrintAttendance(PayrollService service, PayPeriod period)
