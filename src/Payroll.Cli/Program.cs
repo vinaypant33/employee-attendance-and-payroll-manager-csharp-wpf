@@ -13,7 +13,7 @@ const string Usage = """
       attendance  --data out/payroll.json --period 2025-07
       run         --data out/payroll.json --period 2025-07
       payslip     --data out/payroll.json --period 2025-07 --employee E1001
-      export      --data out/payroll.json --period 2025-07 [--format xlsx|csv] [--out out]
+      export      --data out/payroll.json --period 2025-07 [--format xlsx|csv|pdf] [--out out]
     """;
 
 try
@@ -86,6 +86,11 @@ static void Export(PayrollRun run, Args a)
     var path = Path.Combine(dir, $"payroll-{run.Period}.{format}");
     if (format == "xlsx") PayrollReports.WriteXlsx(run, path);
     else if (format == "csv") PayrollReports.WriteCsv(run, path);
+    else if (format == "pdf")
+    {
+        path = Path.Combine(dir, $"payslips-{run.Period}.pdf");
+        PayslipPdf.Save(run.Payslips, path);
+    }
     else throw new ArgumentException($"Unknown format '{format}'.");
     Console.WriteLine($"Wrote {path}");
 }
