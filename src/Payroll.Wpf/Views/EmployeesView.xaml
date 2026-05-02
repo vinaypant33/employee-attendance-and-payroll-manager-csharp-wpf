@@ -23,7 +23,7 @@
                     <DataGridTextColumn Header="Pay type" Binding="{Binding PayType}" Width="80" />
                     <DataGridTextColumn Header="Basic" Binding="{Binding MonthlyBasic, StringFormat=N0}" Width="80" />
                     <DataGridTextColumn Header="Hourly" Binding="{Binding HourlyRate, StringFormat=N0}" Width="70" />
-                    <DataGridTextColumn Header="Joined" Binding="{Binding JoinDate}" Width="90" />
+                    <DataGridTextColumn Header="Joined" Binding="{Binding JoinDate, StringFormat=dd MMM yyyy}" Width="90" />
                 </DataGrid.Columns>
             </DataGrid>
         </DockPanel>

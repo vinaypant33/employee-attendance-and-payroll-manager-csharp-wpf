@@ -12,6 +12,12 @@
             <TabItem Header="Employees">
                 <views:EmployeesView DataContext="{Binding Employees}" />
             </TabItem>
+            <TabItem Header="Attendance">
+                <views:AttendanceView DataContext="{Binding Attendance}" />
+            </TabItem>
+            <TabItem Header="Payroll">
+                <views:PayrollView DataContext="{Binding Payroll}" />
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>
