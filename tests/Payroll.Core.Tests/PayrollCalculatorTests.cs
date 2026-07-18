@@ -28,6 +28,18 @@ public class PayrollCalculatorTests
     }
 
     [Fact]
+    public void Worked_example_from_the_rules_document()
+    {
+        var e = MonthlyAttendanceTests.Staff();
+        var slip = new PayrollCalculator().Calculate(e, Month(e, MonthlyAttendanceTests.DocumentedMonth()));
+        Assert.Equal(26_612.90m, slip.Earning(PayCodes.Basic));
+        Assert.Equal(10_645.16m, slip.Earning(PayCodes.Hra));
+        Assert.Equal(2_661.29m, slip.Earning(PayCodes.Allowance));
+        Assert.Equal(39_919.35m, slip.Gross);
+        Assert.Equal(37_919.35m, slip.NetPay);
+    }
+
+    [Fact]
     public void Loss_of_pay_prorates_by_calendar_days()
     {
         var e = MonthlyAttendanceTests.Staff();

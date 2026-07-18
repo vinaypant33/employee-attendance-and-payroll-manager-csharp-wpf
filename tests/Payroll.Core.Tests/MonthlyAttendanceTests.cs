@@ -42,8 +42,8 @@ public class MonthlyAttendanceTests
         Assert.Equal(31m, m.PayableDays);
     }
 
-    [Fact]
-    public void Absences_half_days_and_late_marks_add_up_to_loss_of_pay()
+    /// <summary>The scenario used in docs/payroll-rules.md.</summary>
+    internal static List<AttendanceRecord> DocumentedMonth()
     {
         var recs = PerfectMonth(July);
         Replace(recs, new AttendanceRecord { EmployeeId = "E1", Date = new(2025, 7, 1), Leave = LeaveType.Unpaid });
@@ -59,8 +59,13 @@ public class MonthlyAttendanceTests
             {
                 EmployeeId = "E1", Date = new(2025, 7, day), ClockIn = new(10, 0), ClockOut = new(19, 0),
             });
+        return recs;
+    }
 
-        var m = new AttendanceSummarizer().Summarize(Staff(), July, recs);
+    [Fact]
+    public void Absences_half_days_and_late_marks_add_up_to_loss_of_pay()
+    {
+        var m = new AttendanceSummarizer().Summarize(Staff(), July, DocumentedMonth());
 
         Assert.Equal(1, m.UnpaidLeaveDays);
         Assert.Equal(1, m.AbsentDays);
